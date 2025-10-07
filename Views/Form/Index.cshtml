@@ -1,0 +1,33 @@
+﻿@model Database_mini_stack.Models.FormSubmission
+
+<h2>Submit Your Information</h2>
+
+<form asp-action="Submit" method="post">
+    <div>
+        <label>Full Name*</label>
+        <input asp-for="FullName" required />
+    </div>
+    <div>
+        <label>Email*</label>
+        <input asp-for="Email" type="email" required />
+    </div>
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" />
+    </div>
+    <div>
+        <label>Company</label>
+        <input asp-for="Company" />
+    </div>
+    <div>
+        <label>Notes</label>
+        <textarea asp-for="Notes"></textarea>
+    </div>
+    <button type="submit">Submit</button>
+</form>
+
+@if (ViewBag.Message != null)
+
+{
+    <p style="color:green">@ViewBag.Message</p>
+}
